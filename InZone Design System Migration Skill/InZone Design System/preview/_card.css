@@ -1,0 +1,49 @@
+/* Preview card base — every registered card uses this. Gives cards the v3
+   page atmosphere so they read as belonging to the same system. */
+
+@import url('../colors_and_type.css');
+
+html, body {
+  width: 700px; min-height: 150px;
+  overflow: hidden;
+  background: var(--bg-base);
+  position: relative;
+}
+
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(500px 240px at 90% -20%, rgba(70,187,216,0.18), transparent 60%),
+    radial-gradient(400px 300px at -10% 120%, rgba(186,216,242,0.35), transparent 65%);
+}
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: var(--grain);
+  opacity: 0.3; mix-blend-mode: multiply;
+}
+
+.card-root {
+  position: relative; z-index: 1;
+  padding: 20px 24px;
+}
+
+/* Row helpers */
+.row  { display: flex; align-items: center; gap: 12px; }
+.col  { display: flex; flex-direction: column; gap: 12px; }
+.grid { display: grid; gap: 12px; }
+.sep  { width: 1px; background: var(--hair-soft); align-self: stretch; }
+
+/* Swatch */
+.swatch {
+  border-radius: var(--r-md); border: 1px solid var(--hair-warm);
+  box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+}
+.swatch-label {
+  font: var(--t-micro); color: var(--muted); margin-top: 6px;
+}
+.swatch-hex {
+  font: var(--t-mono-sm); color: var(--ink);
+}
+.swatch-name {
+  font: var(--t-label); color: var(--ink); letter-spacing: var(--ls-snug);
+}

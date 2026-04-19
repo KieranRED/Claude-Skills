@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=1440, initial-scale=1"/>
+  <title>InZone · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-feature-settings: 'cv11','ss01';
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      background: #F2F6FB; color: #0C1222;
+      min-height: 100vh;
+    }
+    ::selection { background: #D5EAF9; color: #0A4F8A; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,120,150,0.25); border-radius: 4px; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #2B8FD1; outline-offset: 2px; }
+    button { transition: transform 120ms ease, filter 160ms ease; }
+    button:hover { filter: brightness(1.03); }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="Backdrop.jsx"></script>
+  <script type="text/babel" src="SidebarSoft.jsx"></script>
+  <script type="text/babel" src="OpenClawBrief.jsx"></script>
+  <script type="text/babel" src="SupportingTiles.jsx"></script>
+
+  <script type="text/babel">
+    const App = () => {
+      const [active, setActive] = React.useState('home');
+      return (
+        <>
+          <Backdrop/>
+          <div style={{
+            display: 'flex', minHeight: '100vh', position: 'relative', zIndex: 1,
+          }}>
+            <SidebarSoft active={active} onNav={setActive}/>
+
+            <main style={{ flex: 1, minWidth: 0, padding: '20px 40px 60px 16px' }}>
+              {/* Floating minimal topbar */}
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: 10, marginBottom: 32,
+              }}>
+                {/* Search pill */}
+                <div style={{
+                  flex: 1, maxWidth: 440, display: 'flex', alignItems: 'center', gap: 10,
+                  padding: '10px 14px', background: 'rgba(255,255,255,0.7)',
+                  border: `1px solid ${T.hairSoft}`, borderRadius: 999,
+                  boxShadow: T.shadowCard, backdropFilter: 'blur(8px)',
+                }}>
+                  <span style={{ color: T.muted, display: 'flex' }}>{React.createElement(Ico.Search, { s: 14 })}</span>
+                  <span style={{ fontSize: 12.5, color: T.muted, flex: 1 }}>Ask OpenClaw, or search anything…</span>
+                  <kbd style={{
+                    fontSize: 10, fontWeight: 600, color: T.muted,
+                    background: 'rgba(255,255,255,0.9)', border: `1px solid ${T.hairSoft}`,
+                    borderRadius: 5, padding: '2px 7px', fontFamily: 'Geist Mono, ui-monospace',
+                  }}>⌘ K</kbd>
+                </div>
+
+                <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <button style={{
+                    width: 38, height: 38, borderRadius: 19,
+                    background: 'rgba(255,255,255,0.7)', border: `1px solid ${T.hairSoft}`,
+                    color: T.ink2, cursor: 'pointer', display: 'flex', alignItems: 'center',
+                    justifyContent: 'center', backdropFilter: 'blur(8px)',
+                    boxShadow: T.shadowCard, position: 'relative',
+                  }}>
+                    {React.createElement(Ico.Bell, { s: 15 })}
+                    <span style={{ position: 'absolute', top: 9, right: 11, width: 7, height: 7, borderRadius: 4, background: T.bad, border: '2px solid #fff' }}/>
+                  </button>
+                </div>
+              </div>
+
+              {/* The whole page is just FOUR things */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 1180 }}>
+                {/* 1. The brief — big, editorial, hero */}
+                <OpenClawBrief/>
+
+                {/* 2 + 3. Two tiles side by side */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 18 }}>
+                  <ProposalsCard/>
+                  <HannahPulse/>
+                </div>
+
+                {/* 4. Whisper-quiet footer — links to the data, not the data */}
+                <div style={{
+                  marginTop: 8, padding: '18px 24px',
+                  background: 'rgba(255,255,255,0.6)', borderRadius: T.rMd,
+                  border: `1px solid ${T.hairSoft}`, backdropFilter: 'blur(8px)',
+                  display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
+                }}>
+                  <div style={{ fontSize: 12, color: T.muted, fontStyle: 'italic' }}>
+                    Need the full picture?
+                  </div>
+                  {[
+                    { label: '14 clients', sub: '$312k MRR', to: 'clients' },
+                    { label: '1,284 leads', sub: '+18% this week', to: 'leads' },
+                    { label: '47 campaigns', sub: 'Meta + Google', to: 'ads' },
+                    { label: '8 creatives waiting', sub: 'for your review', to: 'creative', accent: true },
+                  ].map((q, i) => (
+                    <button key={i} style={{
+                      background: 'transparent', border: 'none', cursor: 'pointer',
+                      padding: '4px 10px', borderRadius: 8, fontFamily: 'inherit',
+                      display: 'flex', alignItems: 'center', gap: 10, color: 'inherit',
+                    }}>
+                      <div style={{ textAlign: 'left' }}>
+                        <div style={{ fontSize: 12.5, fontWeight: 600, color: q.accent ? T.blueDeep : T.ink, letterSpacing: '-0.005em' }}>{q.label}</div>
+                        <div style={{ fontSize: 10.5, color: T.muted, marginTop: 1 }}>{q.sub}</div>
+                      </div>
+                      <span style={{ color: q.accent ? T.blueDeep : T.whisper, display: 'flex' }}>
+                        {React.createElement(Ico.Arrow, { s: 12 })}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </main>
+          </div>
+        </>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

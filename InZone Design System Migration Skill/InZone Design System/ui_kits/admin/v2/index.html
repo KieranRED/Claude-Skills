@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=1440, initial-scale=1"/>
+  <title>InZone · Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-feature-settings: 'cv11', 'ss01', 'ss03';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #F7F8FB;
+      color: #0B1020;
+    }
+    ::selection { background: #DCEEFA; color: #146AB9; }
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D9DDE4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B9BFC9; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #288BC5; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="Sidebar.jsx"></script>
+  <script type="text/babel" src="Topbar.jsx"></script>
+  <script type="text/babel" src="KPIStrip.jsx"></script>
+  <script type="text/babel" src="HannahLiveCard.jsx"></script>
+  <script type="text/babel" src="BentoTiles.jsx"></script>
+
+  <script type="text/babel">
+    const App = () => {
+      const [active, setActive] = React.useState('dashboard');
+      return (
+        <div style={{ display: 'flex', minHeight: '100vh', background: C.bg }}>
+          <Sidebar active={active} onNav={setActive}/>
+          <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+            <Topbar/>
+            <div style={{ padding: '18px 22px 40px' }}>
+              {/* Page heading */}
+              <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 14 }}>
+                <div>
+                  <div style={{ fontSize: 21, fontWeight: 600, color: C.text, letterSpacing: '-0.02em', fontFamily: 'Geist, system-ui' }}>Good afternoon, Kieran</div>
+                  <div style={{ fontSize: 12.5, color: C.muted, marginTop: 3 }}>
+                    <span style={{ color: C.success, fontWeight: 600 }}>●</span> All systems operational ·
+                    {' '}Hannah, Vapi, Meta, Google APIs green · last sync 2m ago
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button style={btnGhost}><I.Filter s={13}/> Filter</button>
+                  <button style={btnGhost}><I.Split s={13}/> Compare</button>
+                  <button style={btnPrimary}><I.Plus s={13}/> New campaign</button>
+                </div>
+              </div>
+
+              <KPIStrip/>
+
+              {/* Bento row 1: Hannah hero spans 2, Activity feed right rail */}
+              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 14, marginBottom: 14 }}>
+                <HannahLiveCard/>
+                <ActivityFeed/>
+              </div>
+
+              {/* Bento row 2: Approvals + Revenue */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+                <ApprovalsCard/>
+                <RevenueCard/>
+              </div>
+
+              {/* Bento row 3: Client health (full width) */}
+              <ClientHealthCard/>
+            </div>
+          </main>
+        </div>
+      );
+    };
+
+    const btnGhost = {
+      display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px',
+      background: 'transparent', border: `1px solid ${C.borderSoft}`, borderRadius: 8,
+      color: C.text2, fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit',
+    };
+    const btnPrimary = {
+      display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px',
+      background: C.blue, border: 'none', borderRadius: 8,
+      color: '#fff', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+      boxShadow: '0 1px 2px rgba(40,139,197,0.2)',
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

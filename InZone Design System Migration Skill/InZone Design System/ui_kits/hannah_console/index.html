@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>InZone · Hannah Voice Console</title>
+  <meta name="viewport" content="width=1440">
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>body { margin: 0; background: #FAFAFA; font-family: Geist, -apple-system, system-ui, sans-serif; color: #0A0A0A; } * { box-sizing: border-box; }</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" src="../admin/components/Primitives.jsx"></script>
+  <script type="text/babel">
+    const { useState } = React;
+
+    const TabBar = ({ tabs, active, onChange }) => (
+      <div style={{
+        borderBottom: '1px solid #E5E7EB', background: '#fff',
+        padding: '0 24px', display: 'flex', gap: 24,
+      }}>
+        {tabs.map(t => {
+          const a = active === t;
+          return (
+            <div key={t} onClick={() => onChange(t)} style={{
+              padding: '14px 0', fontSize: 13, fontWeight: a ? 600 : 500,
+              color: a ? '#288BC5' : '#6B7280', cursor: 'pointer',
+              borderBottom: a ? '2px solid #288BC5' : '2px solid transparent',
+              marginBottom: -1,
+            }}>{t}</div>
+          );
+        })}
+      </div>
+    );
+
+    const HannahHeader = () => (
+      <div style={{
+        background: '#fff', borderBottom: '1px solid #E5E7EB', padding: '16px 24px',
+        display: 'flex', alignItems: 'center', gap: 16,
+      }}>
+        <div style={{ width: 44, height: 44, borderRadius: 10,
+                       background: 'linear-gradient(180deg,#46BBD8,#288BC5,#146AB9)',
+                       display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <img src="../../assets/waveform.svg" width="26" height="13" alt="" style={{ filter: 'brightness(0) invert(1)' }}/>
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em' }}>Hannah</div>
+            <StatusPill tone="success">Active</StatusPill>
+            <span style={{ fontSize: 11, color: '#6B7280', fontFamily: 'Geist Mono, monospace' }}>v28.0 · Vapi</span>
+          </div>
+          <div style={{ fontSize: 12, color: '#6B7280', marginTop: 2 }}>AI appointment setter · 3 calls in progress · 42 today</div>
+        </div>
+        <Button variant="tertiary" size="sm">Pause</Button>
+        <Button variant="primary" size="sm">New test call</Button>
+      </div>
+    );
+
+    const OverviewTab = () => (
+      <div style={{ padding: 24, display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+        <div>
+          <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
+            <MetricCard label="CALLS TODAY" value="42" delta="+8 vs yesterday" tone="success"/>
+            <MetricCard label="CONNECT RATE" value="64%" delta="27 of 42"/>
+            <MetricCard label="BOOKED" value="14" delta="33% of connected" tone="success"/>
+            <MetricCard label="AVG HANDLE" value="3:42"/>
+          </div>
+
+          <div style={{ border: '1px solid #E5E7EB', borderRadius: 8, background: '#fff' }}>
+            <div style={{ padding: '12px 16px', borderBottom: '1px solid #E5E7EB',
+                           display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#EF4444',
+                             boxShadow: '0 0 0 3px rgba(239,68,68,0.15)' }}/>
+              <div style={{ fontSize: 14, fontWeight: 600 }}>Live calls</div>
+              <span style={{ fontSize: 11, color: '#6B7280' }}>3 in progress</span>
+            </div>
+            {[
+              ['Jamie Whitfield','+1 (415) 555-0192','Acme Roofing','2:14','Booking','success'],
+              ['Sarah Martinez','+1 (628) 555-0447','Clearline Solar','0:48','Qualifying','info'],
+              ['David Kim','+1 (917) 555-0291','Acme Roofing','4:02','Booking','success'],
+            ].map((r, i) => (
+              <div key={i} style={{
+                padding: '14px 16px', borderTop: i ? '1px solid #F3F4F6' : 'none',
+                display: 'flex', alignItems: 'center', gap: 14,
+              }}>
+                <img src="../../assets/waveform.svg" width="32" height="16" alt=""/>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 13, fontWeight: 500 }}>{r[0]}</div>
+                  <div style={{ fontSize: 11, color: '#6B7280', fontFamily: 'Geist Mono, monospace' }}>{r[1]} · {r[2]}</div>
+                </div>
+                <StatusPill tone={r[5]}>{r[4]}</StatusPill>
+                <div style={{ fontFamily: 'Geist Mono, monospace', fontSize: 12,
+                               fontVariantNumeric: 'tabular-nums', width: 40 }}>{r[3]}</div>
+                <Button variant="tertiary" size="sm">Listen</Button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <OpenClawCard title="Tighten qualifying prompt"
+            body="Hannah is over-qualifying. Leads who already have quotes are getting pushed to rebooking. Proposed: add short-circuit at line 34."/>
+
+          <div style={{ border: '1px solid #E5E7EB', borderRadius: 8, background: '#fff', padding: 16 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 10 }}>Conversion funnel</div>
+            {[
+              ['Dialed', 42, '#288BC5'],
+              ['Connected', 27, '#288BC5'],
+              ['Qualified', 22, '#2D9AD6'],
+              ['Scheduled', 16, '#51B4DB'],
+              ['Booked', 14, '#10B981'],
+            ].map(([l, v, c], i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                <div style={{ width: 70, fontSize: 11, color: '#6B7280' }}>{l}</div>
+                <div style={{ flex: 1, height: 18, background: '#F5F5F5', borderRadius: 3, overflow: 'hidden' }}>
+                  <div style={{ width: `${(v / 42) * 100}%`, height: '100%', background: c }}/>
+                </div>
+                <div style={{ width: 24, fontSize: 12, fontWeight: 600, textAlign: 'right',
+                               fontVariantNumeric: 'tabular-nums' }}>{v}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+
+    const HistoryTab = () => (
+      <div style={{ padding: 24 }}>
+        <div style={{ border: '1px solid #E5E7EB', borderRadius: 8, background: '#fff', overflow: 'hidden' }}>
+          <div style={{ padding: '12px 16px', borderBottom: '1px solid #E5E7EB',
+                         display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, flex: 1 }}>Call history</div>
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px',
+              border: '1px solid #D1D5DB', borderRadius: 6, width: 240,
+            }}>
+              <Icons.Search size={14} color="#9CA3AF"/>
+              <input placeholder="Search calls" style={{ border: 'none', outline: 'none', flex: 1, fontSize: 12, background: 'transparent' }}/>
+            </div>
+            <Button variant="tertiary" size="sm">Today</Button>
+            <Button variant="tertiary" size="sm">Export</Button>
+          </div>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <thead>
+              <tr style={{ background: '#FAFAFA' }}>
+                {['Time','Contact','Client','Outcome','Duration','Sentiment',''].map(h => (
+                  <th key={h} style={{ padding: '8px 16px', textAlign: 'left',
+                                          fontSize: 10, fontWeight: 500, color: '#6B7280',
+                                          textTransform: 'uppercase', letterSpacing: '0.08em',
+                                          borderBottom: '1px solid #E5E7EB' }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {[
+                ['14:23','Jamie Whitfield','Acme','Booked','4:12','Positive','success'],
+                ['13:51','Marcus Chen','Acme','No answer','0:28','—','default'],
+                ['13:02','Priya Shah','Clearline','Scheduled','3:47','Positive','info'],
+                ['11:05','Terry Wallace','Brightpath','Declined','2:14','Negative','danger'],
+                ['10:33','Sofia Lang','Acme','Booked','5:02','Positive','success'],
+                ['09:47','David Kim','Acme','Booked','3:21','Positive','success'],
+                ['09:12','Aisha Patel','Clearline','No answer','0:30','—','default'],
+                ['08:02','Thomas Ryan','Brightpath','Call failed','0:02','—','danger'],
+              ].map((r, i) => (
+                <tr key={i} style={{ borderBottom: '1px solid #F3F4F6' }}>
+                  <td style={{ padding: '10px 16px', color: '#6B7280', fontFamily: 'Geist Mono, monospace' }}>{r[0]}</td>
+                  <td style={{ padding: '10px 16px', fontWeight: 500 }}>{r[1]}</td>
+                  <td style={{ padding: '10px 16px', color: '#6B7280' }}>{r[2]}</td>
+                  <td style={{ padding: '10px 16px' }}><StatusPill tone={r[6]}>{r[3]}</StatusPill></td>
+                  <td style={{ padding: '10px 16px', fontFamily: 'Geist Mono, monospace' }}>{r[4]}</td>
+                  <td style={{ padding: '10px 16px', color: '#6B7280' }}>{r[5]}</td>
+                  <td style={{ padding: '10px 16px' }}><Button variant="tertiary" size="sm">Transcript</Button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+
+    const AssistantsTab = () => (
+      <div style={{ padding: 24, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        {[
+          ['Hannah — Acme Roofing','Spring roof inspections','success','Live','Sonnet 4.5','11 eleven v3'],
+          ['Hannah — Clearline Solar','Solar consult qualifier','success','Live','Sonnet 4.5','11 eleven v3'],
+          ['Hannah — Brightpath HVAC','Maintenance plan upsell','warning','Draft','Sonnet 4.5','Vapi default'],
+          ['Hannah — Reactivation','30-day no-show rebook','default','Paused','Sonnet 4.5','11 eleven v3'],
+        ].map((a, i) => (
+          <div key={i} style={{ border: '1px solid #E5E7EB', borderRadius: 8, background: '#fff', padding: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+              <div style={{ width: 36, height: 36, borderRadius: 8,
+                             background: 'linear-gradient(180deg,#46BBD8,#288BC5,#146AB9)',
+                             display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icons.Mic size={14} color="#fff"/>
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>{a[0]}</div>
+                <div style={{ fontSize: 11, color: '#6B7280' }}>{a[1]}</div>
+              </div>
+              <StatusPill tone={a[2]}>{a[3]}</StatusPill>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 12 }}>
+              <div style={{ background: '#FAFAFA', borderRadius: 6, padding: 8 }}>
+                <div style={{ fontSize: 10, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.08em' }}>MODEL</div>
+                <div style={{ fontSize: 12, fontWeight: 500, fontFamily: 'Geist Mono, monospace' }}>{a[4]}</div>
+              </div>
+              <div style={{ background: '#FAFAFA', borderRadius: 6, padding: 8 }}>
+                <div style={{ fontSize: 10, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.08em' }}>VOICE</div>
+                <div style={{ fontSize: 12, fontWeight: 500, fontFamily: 'Geist Mono, monospace' }}>{a[5]}</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+              <Button variant="tertiary" size="sm">Edit prompt</Button>
+              <Button variant="tertiary" size="sm">Test</Button>
+              <Button variant="tertiary" size="sm">Analytics</Button>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+
+    function App() {
+      const [tab, setTab] = useState('Overview');
+      const tabs = ['Overview','History','Assistants','Tools','Schedule','Analytics'];
+      return (
+        <div data-screen-label="hannah-console" style={{ minHeight: '100vh' }}>
+          <HannahHeader/>
+          <TabBar tabs={tabs} active={tab} onChange={setTab}/>
+          {tab === 'Overview' && <OverviewTab/>}
+          {tab === 'History' && <HistoryTab/>}
+          {tab === 'Assistants' && <AssistantsTab/>}
+          {(tab === 'Tools' || tab === 'Schedule' || tab === 'Analytics') && (
+            <div style={{ padding: 48, textAlign: 'center', color: '#9CA3AF', fontSize: 13 }}>
+              {tab} panel — configured per-assistant
+            </div>
+          )}
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
